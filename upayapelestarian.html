@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upaya Pelestarian & Lembaga</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      body {
+        margin: 0;
+      }
+      .slide-container-wrapper {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .slide-container {
+        aspect-ratio: 16 / 9;
+        max-width: 100%;
+        max-height: 100%;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-200">
+    <div class="slide-container-wrapper">
+      <div class="relative bg-black overflow-hidden slide-container shadow-2xl">
+        <!-- Background -->
+        <img src="./upaya/1] background.png" alt="Background" class="absolute inset-0 w-full h-full object-cover opacity-80 z-0" />
+
+        <!-- Overlay gelap -->
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+
+        <!-- Judul -->
+        <img src="./upaya/2].png" alt="Judul: Upaya Pelestarian & Lembaga" class="absolute top-[2%] left-[5%] w-[100%] h-auto z-20" />
+
+        <!-- Tangan pegang ponsel (bawah) -->
+        <div class="absolute bottom-[-10%] left-[1%] z-20 w-[90%] -rotate-3">
+          <img src="./upaya/3].png" alt="Tangan memegang ponsel" class="w-full h-auto shadow-2xl" />
+        </div>
+
+        <!-- Kotak teks lembaga (kanan atas miring) -->
+        <div class="absolute top-[25%] right-[10%] z-30 w-[55%] rotate-3">
+          <img src="./upaya/4].png" alt="Teks: Lembaga yang bertanggung jawab..." class="w-full h-auto shadow-2xl" />
+        </div>
+
+        <!-- Kotak teks upaya (sedikit ke kiri) -->
+        <div class="absolute top-[25%] right-[30%] z-40 w-[60%]">
+          <img src="./upaya/5].png" alt="Teks: Upaya pelestarian ex-situ..." class="w-full h-auto shadow-2xl" />
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-6 right-8 z-50">
+  <a
+    href="daftar-isi.html"
+    class="px-4 py-2 rounded-full bg-white/90 text-gray-900 text-xs md:text-sm font-semibold shadow-lg hover:bg-white transition"
+  >
+    Back
+  </a>
+</div>
+
+  </body>
+</html>

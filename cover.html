@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kebun Raya Bogor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      .relative-container {
+        position: relative;
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+      }
+
+      .abs-element {
+        position: absolute;
+      }
+
+      .blur-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(4px);
+        z-index: 0;
+      }
+
+      #logo-top-left {
+        top: 1px;
+        left: 1px;
+        height: 700px;
+        z-index: 40;
+      }
+
+      #judul {
+        top: -10%;
+        left: 6%;
+        width: 250%;
+        z-index: 30;
+      }
+
+      #subjudul-wrapper {
+        bottom: 5%;
+        left: 6.5%;
+        z-index: 35;
+      }
+
+      #subjudul-img {
+        width: 700px;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Wrapper utama untuk tombol */
+      #tombol-wrapper {
+        bottom: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+      }
+
+      /* KONTENER TOMBOL – DIBESARKAN BANGET */
+      #single-button-container {
+        position: relative;
+        width: 700px;   /* gedein */
+        height: 220px;  /* tinggi juga gede */
+        transition: transform 0.3s;
+        cursor: pointer;
+        overflow: hidden;
+        border-radius: 24px;
+      }
+
+      /* Latar belakang visual tombol */
+      #button-background {
+        width: 100%;
+        height: 100%;
+        background-image: url('./gambar/8] background player & start.png');
+        background-size: cover;
+        background-position: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 101;
+      }
+
+      /* Area klik transparan */
+      .clickable-area {
+        position: absolute;
+        height: 100%;
+        top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        background: transparent;
+        z-index: 105;
+      }
+
+      #link-player {
+        left: 0;
+        width: 50%;
+      }
+
+      #link-start {
+        right: 0;
+        width: 50%;
+      }
+
+      /* IKON PLAYER & START – DIBESARKAN */
+      .icon-on-top {
+        width: 190px;   /* ini yang bikin kelihatan besar */
+        height: auto;
+      }
+
+      #single-button-container:hover {
+        transform: scale(1.05);
+      }
+
+      #kamera {
+        top: 15%;
+        right: -10px;
+        height: 800px;
+        max-height: 85vh;
+        z-index: 28;
+      }
+    </style>
+  </head>
+
+  <body class="antialiased">
+    <div
+      class="relative-container bg-center bg-cover"
+      style="background-image: url('./gambar/1] background.jpg')"
+    >
+      <div class="blur-overlay"></div>
+
+      <img
+        src="./gambar/4] add elements.png"
+        alt="Logo"
+        class="abs-element"
+        id="logo-top-left"
+      />
+      <img
+        src="./gambar/2] kebun raya bogor text.png"
+        alt="Kebun Raya Bogor"
+        class="abs-element drop-shadow-2xl"
+        id="judul"
+      />
+
+      <div class="abs-element" id="subjudul-wrapper">
+        <a href="#">
+          <img
+            src="./gambar/3] dibawah kbr text.png"
+            alt="Pusat Konservasi Ex-Situ Flora Indonesia"
+            class="drop-shadow-md"
+            id="subjudul-img"
+          />
+        </a>
+      </div>
+
+      <!-- TOMBOL PLAYER & START -->
+      <div class="abs-element" id="tombol-wrapper">
+        <div id="single-button-container">
+          <div id="button-background"></div>
+
+          <a href="player-page.html" class="clickable-area" id="link-player">
+            <img
+              src="./gambar/6] player.png"
+              alt="Player"
+              class="icon-on-top"
+            />
+          </a>
+
+          <a href="daftar-isi.html" class="clickable-area" id="link-start">
+            <img
+              src="./gambar/7] start.png"
+              alt="Start"
+              class="icon-on-top"
+            />
+          </a>
+        </div>
+      </div>
+
+      <img
+        src="./gambar/5] add elements .png"
+        alt="Kamera"
+        class="abs-element drop-shadow-2xl"
+        id="kamera"
+      />
+    </div>
+  </body>
+</html>

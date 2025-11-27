@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jelajahi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      .bg-kubah {
+        background-size: cover;
+        background-position: center;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 w-screen h-screen flex items-center justify-center">
+    <div class="relative w-screen h-screen overflow-hidden">
+      <!-- BACKGROUND -->
+      <div class="bg-kubah absolute inset-0" style="background-image: url('./jelajahi/1] background.png')"></div>
+
+      <div class="absolute inset-0 z-20 pointer-events-none">
+        <img src="./jelajahi/2].png" alt="Tulisan" class="absolute top-[10%] right-[10%] w-[1000px] z-20 object-contain" />
+      </div>
+
+      <!-- KONSOL + LAYAR CAROUSEL -->
+      <div class="absolute top-1/2 left-[5%] transform -translate-y-1/2 z-10 relative">
+        <!-- Konsol -->
+        <img src="./jelajahi/3] console play.png" alt="Konsol Game Vintage" class="w-auto h-[100vh] max-w-[80vw]" style="filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5))" />
+
+        <!-- LAYAR DI ATAS KONSOL (CAROUSEL) -->
+        <div
+          id="carousel-wrapper"
+          class="pointer-events-auto absolute"
+          style="top: 20%; /* naik/turun posisi di dalam konsol */ left: 32%; /* geser kiri/kanan di dalam konsol */ width: 45%; /* LEBAR layar (persegi panjang) */ height: 28%; /* TINGGI layar */ transform: translateX(-50%)"
+        >
+          <div class="w-full h-full overflow-hidden flex items-center justify-center relative">
+            <!-- SLIDES -->
+            <img id="carousel-slide" src="./jelajahi/4] kelas edukasi.png" alt="Slide" class="w-full h-full object-cover" />
+
+            <!-- NAV BUTTONS -->
+            <button id="prevBtn" class="absolute left-1 top-1/2 -translate-y-1/2 bg-black/40 text-white text-xs px-2 py-1 rounded-full">‹</button>
+            <button id="nextBtn" class="absolute right-1 top-1/2 -translate-y-1/2 bg-black/40 text-white text-xs px-2 py-1 rounded-full">›</button>
+
+            <!-- DOTS -->
+            <div class="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-1">
+              <span class="dot w-2 h-2 rounded-full bg-white/70 opacity-100"></span>
+              <span class="dot w-2 h-2 rounded-full bg-white/50 opacity-60"></span>
+              <span class="dot w-2 h-2 rounded-full bg-white/50 opacity-60"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tombol Back -->
+    <div class="absolute bottom-6 right-8 flex gap-3">
+      <a href="daftar-isi.html" class="px-5 py-2 rounded-full bg-emerald-500 text-white text-sm font-semibold shadow-lg hover:bg-emerald-600 transition"> Back </a>
+    </div>
+
+    <!-- SCRIPT CAROUSEL -->
+    <script>
+      const slides = ['./jelajahi/4] kelas edukasi.png', './jelajahi/5] kuliner.png', './jelajahi/6] fasilitas.png', './jelajahi/7] penyewaan venue.png', './jelajahi/8] kabar kebun.png', './jelajahi/9] tour de kebun dan study tour.png'];
+
+      const imgEl = document.getElementById('carousel-slide');
+      const dots = document.querySelectorAll('.dot');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      let currentIndex = 0;
+      let intervalId = null;
+
+      function updateSlide(index) {
+        imgEl.src = slides[index];
+        dots.forEach((dot, i) => {
+          if (i === index) {
+            dot.classList.remove('opacity-60');
+            dot.classList.add('opacity-100');
+          } else {
+            dot.classList.add('opacity-60');
+            dot.classList.remove('opacity-100');
+          }
+        });
+      }
+
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlide(currentIndex);
+      }
+
+      function prevSlideFn() {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlide(currentIndex);
+      }
+
+      function startAutoSlide() {
+        intervalId = setInterval(nextSlide, 4000);
+      }
+
+      function resetAutoSlide() {
+        clearInterval(intervalId);
+        startAutoSlide();
+      }
+
+      prevBtn.addEventListener('click', () => {
+        prevSlideFn();
+        resetAutoSlide();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        nextSlide();
+        resetAutoSlide();
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          currentIndex = i;
+          updateSlide(currentIndex);
+          resetAutoSlide();
+        });
+      });
+
+      updateSlide(currentIndex);
+      startAutoSlide();
+    </script>
+  </body>
+</html>

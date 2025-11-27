@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Daftar Isi - Kebun Raya Bogor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+      .relative-container {
+        position: relative;
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+      }
+      .chat-bubbles-container::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      .chat-bubbles-container {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="relative-container bg-cover bg-center" style="background-image: url('./daftarisi/1]\ background.png')">
+      <img src="./daftarisi/2].png" alt="Daftar Isi" class="absolute top-5 left-5 max-w-[400px] md:max-w-[500px] w-[40%] z-20" />
+
+      <div class="absolute top-1/2 right-0 -translate-y-1/2 w-full max-w-5xl h-full">
+        <img src="./daftarisi/3].png" alt="Chat Interface" class="w-full h-full object-contain z-10 pointer-events-none" />
+
+        <div class="absolute top-[17%] left-[10%] w-[78%] h-[70%] flex flex-col gap-2 px-1 py-1 z-20 chat-bubbles-container overflow-y-auto">
+          <a href="pengenalan.html" class="self-end bg-blue-500 text-white text-lg font-semibold px-4 py-2 rounded-2xl hover:scale-105 transition-transform max-w-[95%] drop-shadow-md"> Kamu itu apa sih? </a>
+
+          <a href="jelajahi.html" class="self-start bg-gray-300 text-black text-lg font-semibold px-4 py-2 rounded-2xl hover:scale-105 transition-transform max-w-[95%] drop-shadow-md"> Di tempat kamu ada apa aja? </a>
+
+          <a href="upaya pelestarian dan lembaga.html" class="self-end bg-blue-500 text-white text-lg font-semibold px-4 py-2 rounded-2xl hover:scale-105 transition-transform max-w-[95%] drop-shadow-md"> Upaya pelestarian & Lembaga </a>
+
+          <a href="manfaat.html" class="self-start bg-gray-300 text-black text-lg font-semibold px-4 py-2 rounded-2xl hover:scale-105 transition-transform max-w-[95%] drop-shadow-md"> Manfaat? </a>
+
+          <a href="dampak.html" class="self-end bg-blue-500 text-white text-lg font-semibold px-4 py-2 rounded-2xl hover:scale-105 transition-transform max-w-[95%] drop-shadow-md"> Dampak? </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

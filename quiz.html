@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="h-screen overflow-hidden bg-black">
+    <div
+      class="relative w-full h-full bg-center bg-cover"
+      style="background-image: url('./quiz/1] background.png')"
+    >
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
+        <div class="relative w-[900px] max-w-[95vw]">
+          <img
+            src="./quiz/2] outer puzzle pieces.png"
+            alt="Outer Puzzle"
+            class="w-full h-auto"
+          />
+
+          <!-- GRID 9 FOTO -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[300px] h-[300px] grid grid-cols-3 grid-rows-3 gap-2">
+              <!-- Puzzle 1 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(1)"
+              >
+                <img
+                  src="./quiz/1.jpg"
+                  alt="Foto 1"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <!-- Puzzle 2 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(2)"
+              >
+                <img
+                  src="./quiz/2.jpg"
+                  alt="Foto 2"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <!-- Puzzle 3 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(3)"
+              >
+                <img
+                  src="./quiz/3.jpg"
+                  alt="Foto 3"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <!-- Puzzle 4 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(4)"
+              >
+                <img
+                  src="./quiz/4.jpg"
+                  alt="Foto 4"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <!-- Puzzle 5 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(5)"
+              >
+                <img
+                  src="./quiz/5.jpg"
+                  alt="Foto 5"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <!-- Puzzle 6 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(6)"
+              >
+                <img
+                  src="./quiz/6.jpg"
+                  alt="Foto 6"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <!-- Puzzle 7 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(7)"
+              >
+                <img
+                  src="./quiz/7.jpg"
+                  alt="Foto 7"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <!-- Puzzle 8 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(8)"
+              >
+                <img
+                  src="./quiz/8.jpg"
+                  alt="Foto 8"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+
+              <!-- Puzzle 9 -->
+              <button
+                class="overflow-hidden rounded-md focus:outline-none"
+                onclick="openQuestion(9)"
+              >
+                <img
+                  src="./quiz/9.jpg"
+                  alt="Foto 9"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+            </div>
+          </div>
+          <!-- /GRID 9 FOTO -->
+        </div>
+
+        <!-- TOMBOL FINISH -->
+        <button
+          onclick="finishQuiz()"
+          class="mt-2 px-5 py-2 rounded-full bg-white/90 text-gray-900 text-sm font-semibold shadow-lg hover:bg-white transition"
+        >
+          Finish Quiz
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL PERTANYAAN -->
+    <div
+      id="quizModal"
+      class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden"
+    >
+      <div class="bg-white rounded-xl shadow-2xl w-[90%] max-w-md p-6 relative">
+        <!-- Tombol close (X) -->
+        <button
+          class="absolute top-2 right-3 text-gray-400 hover:text-gray-700 text-xl"
+          onclick="closeModal()"
+        >
+          ×
+        </button>
+
+        <!-- Nomor soal -->
+        <div id="questionNumber" class="text-xs font-semibold text-gray-500 mb-1">
+          Soal 1
+        </div>
+
+        <!-- Teks soal -->
+        <div id="questionText" class="text-sm font-semibold text-gray-900 mb-4">
+          Teks soal di sini
+        </div>
+
+        <!-- Opsi jawaban -->
+        <div id="optionsContainer" class="space-y-2 mb-4">
+        </div>
+
+        <!-- Feedback benar/salah -->
+        <div
+          id="feedback"
+          class="text-sm font-semibold mt-2 hidden"
+        ></div>
+
+        <!-- Tombol tutup -->
+        <div class="mt-4 flex justify-end">
+          <button
+            class="px-4 py-1.5 text-sm rounded-full bg-gray-800 text-white hover:bg-gray-900"
+            onclick="closeModal()"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-6 right-8">
+        <a
+          href="daftar-isi.html"
+          class="px-4 py-2 rounded-full bg-white/90 text-gray-900 text-xs md:text-sm font-semibold shadow-lg hover:bg-white transition"
+        >
+          Back
+        </a>
+    </div>  
+
+    <!-- MODAL SCORE -->
+    <div
+      id="scoreModal"
+      class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden"
+    >
+      <div class="bg-white rounded-xl shadow-2xl w-[90%] max-w-sm p-6 text-center relative">
+        <button
+          class="absolute top-2 right-3 text-gray-400 hover:text-gray-700 text-xl"
+          onclick="closeScoreModal()"
+        >
+          ×
+        </button>
+        <h2 class="text-lg font-bold mb-3">Skor Kamu</h2>
+        <p id="scoreText" class="text-sm mb-4">
+          Kamu menjawab 0 dari 9 soal dengan benar.
+        </p>
+        <button
+          class="px-4 py-1.5 text-sm rounded-full bg-gray-800 text-white hover:bg-gray-900"
+          onclick="closeScoreModal()"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Data semua soal + opsi + jawaban benar
+      const questions = {
+        1: {
+          number: "1",
+          type: "mc",
+          text: "Tahun berapa Kebun Raya Bogor didirikan?",
+          options: {
+            A: "1945",
+            B: "1817",
+            C: "2001",
+            D: "1888",
+          },
+          correct: "B",
+        },
+        2: {
+          number: "2",
+          type: "mc",
+          text: "Dampak lingkungan dari Kebun Raya Bogor adalah…",
+          options: {
+            A: "Menambah polusi",
+            B: "Menyerap air hujan",
+            C: "Mengurangi jumlah pohon",
+            D: "Mengeringkan tanah",
+          },
+          correct: "B",
+        },
+        3: {
+          number: "3",
+          type: "mc",
+          text: "Lembaga yang saat ini mengelola Kebun Raya Bogor adalah…",
+          options: {
+            A: "LIPI",
+            B: "Pemkot Bogor",
+            C: "Kementerian Lingkungan Hidup",
+            D: "BRIN",
+          },
+          correct: "D",
+        },
+        4: {
+          number: "4",
+          type: "mc",
+          text: "Kebun Raya Bogor berfungsi sebagai paru-paru kota karena…",
+          options: {
+            A: "Banyak tempat makan",
+            B: "Memiliki banyak pohon",
+            C: "Menjual tanaman",
+            D: "Menyewakan lahan",
+          },
+          correct: "B",
+        },
+        5: {
+          number: "5",
+          type: "mc",
+          text: "Koleksi tanaman di Kebun Raya Bogor mencapai lebih dari…",
+          options: {
+            A: "1.200 spesimen",
+            B: "120.000 spesimen",
+            C: "12.000 spesimen",
+            D: "120 spesimen",
+          },
+          correct: "C",
+        },
+        6: {
+          number: "6",
+          type: "mc",
+          text: "Fungsi utama Kebun Raya Bogor adalah…",
+          options: {
+            A: "Tempat olahraga ekstrem",
+            B: "Tempat jual tanaman hias",
+            C: "Tempat konservasi tanaman",
+            D: "Area parkir luas",
+          },
+          correct: "C",
+        },
+        7: {
+          number: "7",
+          type: "tf",
+          text: "Kebun Raya Bogor membantu membersihkan udara di kota Bogor.",
+          options: {
+            B: "Betul",
+            S: "Salah",
+          },
+          correct: "B",
+        },
+        8: {
+          number: "8",
+          type: "tf",
+          text: "Banyak pelajar datang ke Kebun Raya Bogor untuk belajar tentang tanaman dan lingkungan.",
+          options: {
+            B: "Betul",
+            S: "Salah",
+          },
+          correct: "B",
+        },
+        9: {
+          number: "9",
+          type: "tf",
+          text: "Konservasi ex-situ dilakukan langsung di hutan alami.",
+          options: {
+            B: "Betul",
+            S: "Salah",
+          },
+          correct: "S",
+          explanation: "Ex-situ dilakukan di luar habitat asli, misalnya di kebun raya atau kebun botani.",
+        },
+      };
+
+      let currentQuestionId = null;
+      let score = 0;
+      const answeredCorrect = {}; // simpan soal mana yg sudah dijawab benar
+
+      function openQuestion(id) {
+        currentQuestionId = id;
+        const q = questions[id];
+
+        document.getElementById("questionNumber").textContent = "Soal " + q.number;
+        document.getElementById("questionText").textContent = q.text;
+
+        const optionsContainer = document.getElementById("optionsContainer");
+        optionsContainer.innerHTML = "";
+
+        const feedback = document.getElementById("feedback");
+        feedback.classList.add("hidden");
+        feedback.textContent = "";
+
+        for (const key in q.options) {
+          const btn = document.createElement("button");
+          btn.className =
+            "w-full text-left px-3 py-2 rounded-lg border text-sm hover:bg-gray-100";
+          btn.textContent = key + ". " + q.options[key];
+          btn.onclick = () => checkAnswer(key);
+          optionsContainer.appendChild(btn);
+        }
+
+        document.getElementById("quizModal").classList.remove("hidden");
+      }
+
+      function checkAnswer(selected) {
+        const q = questions[currentQuestionId];
+        const feedback = document.getElementById("feedback");
+
+        if (selected === q.correct) {
+          // hanya tambah score kalau belum pernah benar sebelumnya
+          if (!answeredCorrect[currentQuestionId]) {
+            score++;
+            answeredCorrect[currentQuestionId] = true;
+          }
+          feedback.textContent = "Benar! ✅";
+          feedback.className = "text-sm font-semibold mt-2 text-green-600";
+        } else {
+          let correctText = "";
+
+          if (q.type === "mc") {
+            correctText = `${q.correct}. ${q.options[q.correct]}`;
+          } else {
+            correctText = `${q.correct === "B" ? "Betul" : "Salah"}`;
+          }
+
+          feedback.textContent =
+            "Salah. Jawaban yang benar: " +
+            correctText +
+            (q.explanation ? " | " + q.explanation : "");
+          feedback.className = "text-sm font-semibold mt-2 text-red-600";
+        }
+
+        feedback.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("quizModal").classList.add("hidden");
+      }
+
+      function finishQuiz() {
+        const total = Object.keys(questions).length;
+        const scoreText = document.getElementById("scoreText");
+        scoreText.textContent =
+          "Kamu menjawab " + score + " dari " + total + " soal dengan benar.";
+        document.getElementById("scoreModal").classList.remove("hidden");
+      }
+
+      function closeScoreModal() {
+        document.getElementById("scoreModal").classList.add("hidden");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pengenalan Kebun Raya Bogor</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      .arrow {
+        width: 90px;
+        height: 90px;
+        position: absolute;
+        pointer-events: none;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+        transform-origin: center;
+      }
+      .hero-img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 m-0">
+    <!-- Satu layar full -->
+    <div class="relative w-full h-screen overflow-hidden">
+      <img src="./pengenalan/1] background.png" alt="Pengenalan Kebun Raya Bogor" class="w-full h-full object-cover" />
+
+      <!-- Judul -->
+      <img src="./pengenalan/2].png" alt="Daftar Isi" class="absolute top-5 left-5 w-[700px] z-20" />
+
+      <!-- Map -->
+      <img src="./pengenalan/3].png" alt="Map Kebun Raya Bogor" class="absolute inset-0 m-auto w-[55%] md:w-[70%] z-10 pointer-events-none" style="top: 90%; transform: translateY(-50%)" />
+
+      <!-- KOTAK KIRI BAWAH (diperkecil) -->
+      <div class="absolute left-4 md:left-8 bottom-10 md:bottom-8 w-56 md:w-72 p-3 md:p-4 bg-white/95 border-2 border-white border-dashed rounded-2xl shadow-lg" style="backdrop-filter: blur(1px)">
+        <p class="text-[10px] md:text-xs leading-snug text-gray-700 font-semibold">
+          Seiring waktu, kebun ini berkembang menjadi pusat penelitian utama di bidang pertanian dan hortikultura serta konservasi tanaman tropis, memanfaatkan iklim Bogor yang hujan hampir setiap hari.
+        </p>
+      </div>
+
+      <!-- PANAH KIRI BAWAH (PANJANG + TEBAL) -->
+      <svg class="arrow" style="left: 25%; top: 61%; transform: translate(-50%, -50%) rotate(120deg) scale(1.5)" viewBox="0 0 320 120" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 40 Q 140 120, 260 60"></path>
+        <path d="M250 50 L 270 60 L 250 70 Z"></path>
+      </svg>
+
+      <!-- KOTAK KANAN ATAS (diperkecil) -->
+      <div class="absolute right-4 md:right-6 top-8 md:top-6 w-40 md:w-48 p-3 bg-white/95 border-2 border-white border-dashed rounded-2xl shadow-lg text-center" style="backdrop-filter: blur(1px)">
+        <p class="text-[9px] md:text-[11px] leading-tight text-gray-700 font-semibold">Kebun Raya Bogor adalah sebuah kebun botani besar yang terletak di Kota Bogor, Indonesia, bersebelahan dengan Istana Kepresidenan Bogor.</p>
+      </div>
+
+      <!-- PANAH KANAN ATAS -->
+      <svg class="arrow" style="right: 160px; top: 120px; transform: rotate(300deg)" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"></path>
+        <path d="M12 5l7 7-7 7"></path>
+      </svg>
+
+      <!-- KOTAK KANAN BAWAH (diperkecil) -->
+      <div class="absolute right-6 md:right-10 bottom-6 md:bottom-10 w-60 md:w-80 p-3 md:p-4 bg-white/95 border-2 border-white border-dashed rounded-2xl shadow-lg">
+        <p class="text-[10px] md:text-xs leading-snug text-gray-700 font-semibold">Kebun Raya Bogor didirikan pada tahun 1817 oleh pemerintah Hindia Belanda sebagai kebun percobaan untuk tanaman perkenalan wilayah.</p>
+      </div>
+
+      <!-- PANAH KANAN BAWAH -->
+      <svg class="arrow" style="right: 260px; bottom: 170px; transform: rotate(50deg)" viewBox="0 0 320 120" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 80 Q 140 20, 220 60"></path>
+        <path d="M210 50 L 235 60 L 210 70 Z"></path>
+      </svg>
+
+      <!-- Tombol Back -->
+      <div class="absolute bottom-2 right-8 flex gap-2">
+        <a href="daftar-isi.html" class="px-2.5 py-1 rounded-full bg-white/90 text-gray-900 text-[9px] md:text-[10px] font-semibold shadow hover:bg-white transition"> Back </a>
+
+        <a href="maps.html" class="px-2.5 py-1 rounded-full bg-emerald-500/90 text-white text-[9px] md:text-[10px] font-semibold shadow hover:bg-emerald-500 transition"> Lihat Peta </a>
+      </div>
+    </div>
+  </body>
+</html>
